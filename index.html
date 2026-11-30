@@ -8,16 +8,208 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Стили для нового блока с картинки и кнопки -->
+  <style>
+    .engineering-block {
+      background-color: #f7f9fc;
+      padding: 60px 0;
+      font-family: 'Manrope', Arial, sans-serif;
+      color: #1a202c;
+    }
+    .engineering-block .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .engineering-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 20px;
+    }
+    .engineering-top h2 {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .engineering-nav {
+      font-size: 14px;
+      color: #718096;
+      font-weight: 600;
+    }
+    .engineering-img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 30px;
+      background: #fff;
+    }
+    .engineering-subtitle {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .engineering-desc {
+      color: #4a5568;
+      margin-bottom: 30px;
+    }
+    .engineering-directions h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ed8936;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+    .engineering-directions ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 40px;
+    }
+    .engineering-directions li {
+      position: relative;
+      padding-left: 15px;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .engineering-directions li::before {
+      content: "■";
+      position: absolute;
+      left: 0;
+      color: #ed8936;
+      font-size: 12px;
+      top: 2px;
+    }
+    .engineering-advantages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .adv-card {
+      background: #fff;
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #ed8936;
+    }
+    .adv-card .num {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ed8936;
+      margin-bottom: 15px;
+    }
+    .adv-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .adv-card p {
+      font-size: 14px;
+      color: #718096;
+    }
+    .engineering-bottom p {
+      font-size: 14px;
+      color: #4a5568;
+      margin-bottom: 20px;
+    }
+    
+    /* Стили для кнопки каталога */
+    .catalog-btn-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+    .btn-catalog {
+      display: inline-block;
+      background-color: #ed8936;
+      color: #fff;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .btn-catalog:hover {
+      background-color: #dd6b20;
+    }
+
+    @media (max-width: 768px) {
+      .engineering-advantages { grid-template-columns: 1fr; }
+      .engineering-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ШАПКА -->
+  <!-- ===== НОВЫЙ БЛОК ИЗ КАРТИНКИ (В САМОМ НАЧАЛЕ) ===== -->
+  <section class="engineering-block">
+    <div class="container">
+      <div class="engineering-top">
+        <h2>Инженерная компания по автоматизации</h2>
+        <div class="engineering-nav">ТЕХНОЛОГИЧЕСКИЕ ЛИНИИ / РОЗЛИВ / ФАСОВКА / УПАКОВКА</div>
+      </div>
+
+      <!-- Здесь изображение схемы. Замените 'img/scheme.png' на путь к вашей картинке, если она есть. Иначе останется серый фон -->
+      <img src="img/scheme.png" alt="Схема производственных линий" class="engineering-img" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div style=\'height:200px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#718096; margin-bottom:30px; border:1px solid #cbd5e0;\'>[ Схема производственных линий ]</div>');">
+
+      <div class="engineering-subtitle">ОТ ИНЖЕНЕРНОГО ПОДБОРА ДО ЗАПУСКА ЛИНИИ</div>
+      <p class="engineering-desc">Оборудование под ваш продукт, тару, производительность и технологический процесс.</p>
+
+      <div class="engineering-directions">
+        <h3>НАПРАВЛЕНИЯ РАБОТЫ</h3>
+        <ul>
+          <li>Розлив и дозирование жидкостей и вязких продуктов</li>
+          <li>Фасовка, укупорка, этикетировка и маркировка</li>
+          <li>Упаковочное и смесительное оборудование</li>
+          <li>Комплектация и автоматизация производственных участков</li>
+        </ul>
+      </div>
+
+      <div class="engineering-subtitle">ТРИ ПРЕИМУЩЕСТВА ACTIVE PACK</div>
+      <div class="engineering-advantages">
+        <div class="adv-card">
+          <div class="num">01</div>
+          <h4>Инженерный подход</h4>
+          <p>Подбор по параметрам продукта и задачам производства</p>
+        </div>
+        <div class="adv-card">
+          <div class="num">02</div>
+          <h4>Комплексные линии</h4>
+          <p>От отдельного станка до полной конфигурации производственного участка</p>
+        </div>
+        <div class="adv-card">
+          <div class="num">03</div>
+          <h4>Сервис и поддержка</h4>
+          <p>Демонстрация, запуск и техническое сопровождение</p>
+        </div>
+      </div>
+
+      <div class="engineering-bottom">
+        <div class="engineering-subtitle">ПОДГОТОВИМ РЕШЕНИЕ ДЛЯ ВАШЕГО ПРОИЗВОДСТВА</div>
+        <p>Направьте задачу, параметры продукта и планируемую производительность. Подберем конфигурацию и подготовим коммерческий расчет.</p>
+      </div>
+
+      <!-- Кнопка перехода в каталог -->
+      <div class="catalog-btn-container">
+        <a href="catalog.html" class="btn-catalog">Перейти в каталог роботов</a>
+      </div>
+    </div>
+  </section>
+  <!-- ===== КОНЕЦ НОВОГО БЛОКА ===== -->
+
+
+  <!-- ШАПКА (остается без изменений) -->
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#" class="logo">Active<span>Pack</span></a>
 
       <nav class="nav" id="nav">
-        <a href="#catalog">Каталог</a>
+        <a href="catalog.html">Каталог</a>
         <a href="#advantages">Преимущества</a>
         <a href="#news">Новости</a>
         <a href="#contacts">Контакты</a>
@@ -34,7 +226,7 @@
     </div>
   </header>
 
-  <!-- ГЕРОЙ -->
+  <!-- ГЕРОЙ (остается без изменений) -->
   <section class="hero">
     <div class="container hero__inner">
       <p class="hero__label">автоматизация производства</p>
@@ -60,7 +252,7 @@
     </div>
   </section>
 
-  <!-- ДОВЕРИЕ -->
+  <!-- ДОВЕРИЕ (остается без изменений) -->
   <section class="trust">
     <div class="container">
       <h2 class="section-title">Нам доверяют лидеры рынка</h2>
@@ -78,7 +270,7 @@
     </div>
   </section>
 
-  <!-- КАТАЛОГ -->
+  <!-- КАТАЛОГ (остается без изменений) -->
   <section class="catalog" id="catalog">
     <div class="container">
       <h2 class="section-title">Каталог оборудования</h2>
@@ -125,7 +317,7 @@
     </div>
   </section>
 
-  <!-- ПРОЦЕСС -->
+  <!-- ПРОЦЕСС (остается без изменений) -->
   <section class="process">
     <div class="container">
       <h2 class="section-title">Автоматизируем весь техпроцесс</h2>
@@ -139,7 +331,7 @@
     </div>
   </section>
 
-  <!-- НОВОСТИ / ВЫСТАВКА -->
+  <!-- НОВОСТИ / ВЫСТАВКА (остается без изменений) -->
   <section class="news" id="news">
     <div class="container">
       <h2 class="section-title">Новости компании</h2>
@@ -156,7 +348,7 @@
     </div>
   </section>
 
-  <!-- ПРЕИМУЩЕСТВА -->
+  <!-- ПРЕИМУЩЕСТВА (остается без изменений) -->
   <section class="advantages" id="advantages">
     <div class="container">
       <h2 class="section-title">Наши преимущества</h2>
@@ -199,7 +391,7 @@
     </div>
   </section>
 
-  <!-- КОНТАКТЫ -->
+  <!-- КОНТАКТЫ (остается без изменений) -->
   <section class="contacts" id="contacts">
     <div class="container contacts__inner">
       <div class="contacts__info">
@@ -225,7 +417,7 @@
     </div>
   </section>
 
-  <!-- ФУТЕР -->
+  <!-- ФУТЕР (остается без изменений) -->
   <footer class="footer">
     <div class="container footer__inner">
       <span class="logo">Active<span>Pack</span></span>
