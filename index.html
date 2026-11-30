@@ -201,6 +201,38 @@
       text-decoration: none;
     }
 
+        /* Стили для иконок мессенджеров в шапке */
+    .header__messengers {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .messenger-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .messenger-link:hover {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+    .messenger-tg {
+      background-color: #0088cc; /* Цвет Telegram */
+    }
+    .messenger-wa {
+      background-color: #25D366; /* Цвет WhatsApp */
+    }
+    
+    /* Скрываем иконки на мобильных, чтобы не ломать верстку */
+    @media (max-width: 992px) {
+      .header__messengers { display: none; }
+    }
+
     @media (max-width: 768px) {
       .engineering-advantages { grid-template-columns: 1fr; }
       .engineering-top { flex-direction: column; align-items: flex-start; gap: 10px; }
