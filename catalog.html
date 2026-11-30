@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог роботов - Active Pack</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для страницы каталога */
+        .catalog-page { padding: 40px 0 80px; background: #f7fafc; }
+        
+        .catalog-header { background: #1a202c; color: #fff; padding: 50px 0; text-align: center; border-bottom: 5px solid #ed8936; }
+        .catalog-header h1 { font-size: 42px; margin-bottom: 15px; letter-spacing: 1px; }
+        .catalog-header p { font-size: 18px; color: #a0aec0; }
+        .catalog-header span { color: #ed8936; }
+        
+        .back-link { display: inline-block; margin-bottom: 30px; color: #ed8936; font-weight: bold; text-decoration: none; font-size: 16px; }
+        .back-link:hover { text-decoration: underline; }
+
+        .robot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; }
+        
+        .robot-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; transition: transform 0.2s; }
+        .robot-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        
+        .robot-header { background: #edf2f7; padding: 20px; border-bottom: 3px solid #ed8936; position: relative; }
+        .robot-name { font-size: 24px; font-weight: 800; color: #1a202c; margin-bottom: 5px; }
+        .robot-type { font-size: 13px; color: #718096; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+        .robot-price { position: absolute; top: 20px; right: 20px; background: #ed8936; color: #fff; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 16px; }
+        
+        .robot-img-placeholder { height: 200px; background: #edf2f7; display: flex; align-items: center; justify-content: center; color: #a0aec0; font-size: 14px; border-bottom: 1px solid #e2e8f0; }
+        
+        .robot-specs { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
+        .spec-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        .spec-row:last-child { border-bottom: none; }
+        .spec-label { color: #718096; }
+        .spec-value { font-weight: bold; color: #2d3748; text-align: right; }
+        
+        .robot-desc { font-size: 13px; color: #718096; margin-top: 10px; font-style: italic; }
+        
+        .contact-block { background: #1a202c; color: #fff; padding: 40px; border-radius: 12px; margin-top: 60px; text-align: center; }
+        .contact-block h3 { color: #ed8936; margin-bottom: 15px; font-size: 24px; }
+        .contact-block p { margin-bottom: 8px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка каталога -->
+    <header class="catalog-header">
+        <div class="container">
+            <h1>Коллаборативные <span>роботы</span></h1>
+            <p>Наличие на складе | Русский интерфейс | Пусконаладочные работы</p>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <section class="catalog-page">
+        <div class="container">
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+            
+            <h2 style="text-align: center; font-size: 32px; margin-bottom: 10px;">Паллетирование и упаковка</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px; font-size: 16px;">Роботы и станции по возрастанию грузоподъемности</p>
+
+            <div class="robot-grid">
+                
+                <!-- Модель 1 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WB-20P</div>
+                        <div class="robot-type">Рабочая станция</div>
+                        <div class="robot-price">от 1 740 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">20 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">20 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">1 500 мм</span></div>
+                        <div class="robot-desc">Рабочая станция для совместной упаковки</div>
+                    </div>
+                </div>
+
+                <!-- Модель 2 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-20E</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 699 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">20 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">10–12 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 000 мм</span></div>
+                        <div class="spec-row"><span class="spec-label">Рабочий радиус</span><span class="spec-value">1 880 мм</span></div>
+                        <div class="spec-row"><span class="spec-label">Точность</span><span class="spec-value">±0,04 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 3 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-30XL</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 850 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">20 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">до 12 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">до 2 750 мм</span></div>
+                        <div class="spec-row"><span class="spec-label">Рабочий радиус</span><span class="spec-value">2 080 мм</span></div>
+                        <div class="spec-row"><span class="spec-label">Точность</span><span class="spec-value">±0,04 мм</span></div>
+                        <div class="robot-desc">Автоматическая укладка на паллеты</div>
+                    </div>
+                </div>
+
+                <!-- Модель 4 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-30L</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 799 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">25 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">10–12 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 550 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 5 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WB-30</div>
+                        <div class="robot-type">Рабочая станция</div>
+                        <div class="robot-price">от 1 750 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">30 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">12–15 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">1 500 мм</span></div>
+                        <div class="robot-desc">Рабочая станция для совместной упаковки</div>
+                    </div>
+                </div>
+
+                <!-- Модель 6 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-30</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 750 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">30 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">8–10 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 350 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 7 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-30S</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 790 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">30 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">8 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 150 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 8 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-50C</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 2 050 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">30 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">12 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">3 000 мм</span></div>
+                        <div class="spec-row"><span class="spec-label">Рабочий радиус</span><span class="spec-value">2 380 мм</span></div>
+                        <div class="spec-row"><span class="spec-label">Точность</span><span class="spec-value">±0,04 мм</span></div>
+                        <div class="robot-desc">Автоматическая укладка на паллеты</div>
+                    </div>
+                </div>
+
+                <!-- Модель 9 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-50XL</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 950 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">40 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">6 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 850 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 10 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-50L</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 899 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">45 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">6 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 650 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 11 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-50</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 790 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">50 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">6 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 450 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+                <!-- Модель 12 -->
+                <div class="robot-card">
+                    <div class="robot-header">
+                        <div class="robot-name">AUS-WP-50S</div>
+                        <div class="robot-type">Робот-паллетайзер</div>
+                        <div class="robot-price">от 1 850 000 ₽</div>
+                    </div>
+                    <div class="robot-img-placeholder">[ Изображение робота ]</div>
+                    <div class="robot-specs">
+                        <div class="spec-row"><span class="spec-label">Грузоподъемность</span><span class="spec-value">50 кг</span></div>
+                        <div class="spec-row"><span class="spec-label">Скорость укладки</span><span class="spec-value">6 кор./мин</span></div>
+                        <div class="spec-row"><span class="spec-label">Высота погрузки</span><span class="spec-value">2 250 мм</span></div>
+                        <div class="robot-desc">Робот укладки продукции на паллет</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Контакты -->
+            <div class="contact-block">
+                <h3>ОТДЕЛ КОРПОРАТИВНЫХ ПРОДАЖ</h3>
+                <p>Ксения Орлова: +7 (999) 042-78-78</p>
+                <p>Евгений Чигасов: +7 (911) 906-00-01</p>
+                <p style="margin-top: 15px; font-weight: bold; color: #ed8936;">activepack78@bk.ru</p>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
