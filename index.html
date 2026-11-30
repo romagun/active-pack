@@ -9,11 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   
-  <!-- Стили для нового блока с картинки и кнопки -->
+  <!-- Стили для нового блока и футера -->
   <style>
+    /* Отступ для блока, чтобы он не прилипал к шапке */
     .engineering-block {
       background-color: #f7f9fc;
-      padding: 60px 0;
+      padding: 80px 0 60px; /* Увеличили верхний отступ */
       font-family: 'Manrope', Arial, sans-serif;
       color: #1a202c;
     }
@@ -112,41 +113,127 @@
       font-size: 14px;
       color: #718096;
     }
-    .engineering-bottom p {
-      font-size: 14px;
-      color: #4a5568;
-      margin-bottom: 20px;
-    }
     
-    /* Стили для кнопки каталога */
-    .catalog-btn-container {
+    /* Стили для кнопки Telegram */
+    .telegram-btn-container {
       text-align: center;
       margin: 40px 0;
+      padding: 30px;
+      background: #f0f9ff;
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
     }
-    .btn-catalog {
-      display: inline-block;
-      background-color: #ed8936;
+    .btn-telegram {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #0088cc;
       color: #fff;
       padding: 15px 40px;
       font-size: 18px;
       font-weight: bold;
       text-decoration: none;
       border-radius: 8px;
-      transition: background 0.3s;
+      transition: background 0.3s, transform 0.2s;
     }
-    .btn-catalog:hover {
-      background-color: #dd6b20;
+    .btn-telegram:hover {
+      background-color: #0077b3;
+      transform: translateY(-2px);
+    }
+
+    /* Стили для обновленного футера */
+    .footer-custom {
+      background: #1a202c;
+      color: #a0aec0;
+      padding: 50px 0 30px;
+      font-family: 'Manrope', Arial, sans-serif;
+    }
+    .footer-custom .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .footer-custom h4 {
+      color: #fff;
+      font-size: 18px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+    .footer-contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    .footer-contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .footer-contact-item strong {
+      color: #ed8936;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .footer-contact-item a {
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-contact-item a:hover {
+      color: #ed8936;
+    }
+    .footer-bottom {
+      border-top: 1px solid #2d3748;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 13px;
+      color: #718096;
+    }
+    .footer-bottom a {
+      color: #ed8936;
+      text-decoration: none;
     }
 
     @media (max-width: 768px) {
       .engineering-advantages { grid-template-columns: 1fr; }
       .engineering-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .footer-contacts-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== НОВЫЙ БЛОК ИЗ КАРТИНКИ (В САМОМ НАЧАЛЕ) ===== -->
+  <!-- ШАПКА -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Active<span>Pack</span></a>
+
+      <nav class="nav" id="nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#news">Новости</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__contacts">
+        <a href="tel:+79626845445" class="header__phone">+7 (962) 684 54 45</a>
+        <a href="mailto:info@active-pack.ru" class="btn btn--small">Написать</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== БЛОК ИЗ КАРТИНКИ (ТЕПЕРЬ С ОТСТУПОМ СВЕРХУ) ===== -->
   <section class="engineering-block">
     <div class="container">
       <div class="engineering-top">
@@ -154,7 +241,6 @@
         <div class="engineering-nav">ТЕХНОЛОГИЧЕСКИЕ ЛИНИИ / РОЗЛИВ / ФАСОВКА / УПАКОВКА</div>
       </div>
 
-      <!-- Здесь изображение схемы. Замените 'img/scheme.png' на путь к вашей картинке, если она есть. Иначе останется серый фон -->
       <img src="img/scheme.png" alt="Схема производственных линий" class="engineering-img" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div style=\'height:200px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#718096; margin-bottom:30px; border:1px solid #cbd5e0;\'>[ Схема производственных линий ]</div>');">
 
       <div class="engineering-subtitle">ОТ ИНЖЕНЕРНОГО ПОДБОРА ДО ЗАПУСКА ЛИНИИ</div>
@@ -195,38 +281,13 @@
       </div>
 
       <!-- Кнопка перехода в каталог -->
-      <div class="catalog-btn-container">
-        <a href="catalog.html" class="btn-catalog">Перейти в каталог роботов</a>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="catalog.html" style="display: inline-block; background-color: #ed8936; color: #fff; padding: 15px 40px; font-size: 18px; font-weight: bold; text-decoration: none; border-radius: 8px; transition: background 0.3s;" onmouseover="this.style.background='#dd6b20'" onmouseout="this.style.background='#ed8936'">Перейти в каталог роботов</a>
       </div>
     </div>
   </section>
-  <!-- ===== КОНЕЦ НОВОГО БЛОКА ===== -->
 
-
-  <!-- ШАПКА (остается без изменений) -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="#" class="logo">Active<span>Pack</span></a>
-
-      <nav class="nav" id="nav">
-        <a href="catalog.html">Каталог</a>
-        <a href="#advantages">Преимущества</a>
-        <a href="#news">Новости</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-
-      <div class="header__contacts">
-        <a href="tel:+79626845445" class="header__phone">+7 (962) 684 54 45</a>
-        <a href="mailto:info@active-pack.ru" class="btn btn--small">Написать</a>
-      </div>
-
-      <button class="burger" id="burger" aria-label="Меню">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ГЕРОЙ (остается без изменений) -->
+  <!-- ГЕРОЙ -->
   <section class="hero">
     <div class="container hero__inner">
       <p class="hero__label">автоматизация производства</p>
@@ -246,13 +307,13 @@
       </div>
 
       <div class="hero__actions">
-        <a href="#catalog" class="btn btn--primary">Смотреть каталог</a>
+        <a href="catalog.html" class="btn btn--primary">Смотреть каталог</a>
         <a href="#contacts" class="btn btn--ghost">Связаться с нами</a>
       </div>
     </div>
   </section>
 
-  <!-- ДОВЕРИЕ (остается без изменений) -->
+  <!-- ДОВЕРИЕ -->
   <section class="trust">
     <div class="container">
       <h2 class="section-title">Нам доверяют лидеры рынка</h2>
@@ -270,7 +331,7 @@
     </div>
   </section>
 
-  <!-- КАТАЛОГ (остается без изменений) -->
+  <!-- КАТАЛОГ -->
   <section class="catalog" id="catalog">
     <div class="container">
       <h2 class="section-title">Каталог оборудования</h2>
@@ -308,16 +369,22 @@
         </article>
       </div>
 
-      <div class="catalog__cta">
-        <p>Если вы заинтересовались — пишите нам на
-          <a href="mailto:info@active-pack.ru">info@active-pack.ru</a>
-          или звоните: <a href="tel:+79626845445">+7 (962) 684 54 45</a>
-        </p>
+      <!-- ЗАМЕНЕННЫЙ БЛОК ССЫЛКИ НА TELEGRAM-БОТА -->
+      <div class="telegram-btn-container">
+        <h3 style="margin-bottom: 15px; color: #1a202c;">Остались вопросы или нужен подбор оборудования?</h3>
+        <p style="margin-bottom: 20px; color: #4a5568;">Напишите нам в Telegram — ответим быстро и поможем с выбором.</p>
+        <!-- ЗАМЕНИТЕ 'https://t.me/ВАШ_БОТ' на реальную ссылку вашего бота -->
+        <a href="https://t.me/ВАШ_БОТ" target="_blank" class="btn-telegram">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          Написать в Telegram
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ПРОЦЕСС (остается без изменений) -->
+  <!-- ПРОЦЕСС -->
   <section class="process">
     <div class="container">
       <h2 class="section-title">Автоматизируем весь техпроцесс</h2>
@@ -331,7 +398,7 @@
     </div>
   </section>
 
-  <!-- НОВОСТИ / ВЫСТАВКА (остается без изменений) -->
+  <!-- НОВОСТИ / ВЫСТАВКА -->
   <section class="news" id="news">
     <div class="container">
       <h2 class="section-title">Новости компании</h2>
@@ -348,7 +415,7 @@
     </div>
   </section>
 
-  <!-- ПРЕИМУЩЕСТВА (остается без изменений) -->
+  <!-- ПРЕИМУЩЕСТВА -->
   <section class="advantages" id="advantages">
     <div class="container">
       <h2 class="section-title">Наши преимущества</h2>
@@ -391,7 +458,7 @@
     </div>
   </section>
 
-  <!-- КОНТАКТЫ (остается без изменений) -->
+  <!-- КОНТАКТЫ -->
   <section class="contacts" id="contacts">
     <div class="container contacts__inner">
       <div class="contacts__info">
@@ -417,14 +484,41 @@
     </div>
   </section>
 
-  <!-- ФУТЕР (остается без изменений) -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span class="logo">Active<span>Pack</span></span>
-      <p>© <span id="year"></span> Active Pack. Автоматизация производства.</p>
+  <!-- ОБНОВЛЕННЫЙ ФУТЕР (ИЗ ВТОРОГО СКРИНШОТА) -->
+  <footer class="footer-custom">
+    <div class="container">
+      <h4>Отдел корпоративных продаж</h4>
+      
+      <div class="footer-contacts-grid">
+        <div class="footer-contact-item">
+          <strong>Ксения Орлова</strong>
+          <a href="tel:+79990427878">+7 (999) 042-78-78</a>
+        </div>
+        <div class="footer-contact-item">
+          <strong>Евгений Чигасов</strong>
+          <a href="tel:+79119060001">+7 (911) 906-00-01</a>
+        </div>
+        <div class="footer-contact-item">
+          <strong>Почта</strong>
+          <a href="mailto:activepack78@bk.ru">activepack78@bk.ru</a>
+        </div>
+        <div class="footer-contact-item">
+          <strong>Сайт</strong>
+          <a href="https://active-pack.ru/robots/" target="_blank">active-pack.ru/robots/</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Цены и характеристики с сайта на 11.11.2026. Не является публичной офертой.</p>
+        <p>© <span id="year"></span> Active Pack. Автоматизация производства.</p>
+      </div>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script>
+    // Скрипт для года в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
